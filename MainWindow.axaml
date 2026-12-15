@@ -3,7 +3,7 @@
         x:Class="HayalOdam.MainWindow"
         Title="Hayal Odam" Width="1040" Height="760"
         MinWidth="760" MinHeight="520"
-        Background="dotnet #e6c992" RequestedThemeVariant="Light">
+       Background="#e692b8" RequestedThemeVariant="Light">d
 
   <!-- Hafta 12: ortak stil. Selector hangi kontrole, Setter hangi özelliğe hangi değer. -->
   <Window.Styles>
