@@ -1,0 +1,115 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="HayalOdam.MainWindow"
+        Title="Hayal Odam" Width="1040" Height="760"
+        MinWidth="760" MinHeight="520"
+        Background="#e692d2" RequestedThemeVariant="Light">
+
+  <!-- Hafta 12: ortak stil. Selector hangi kontrole, Setter hangi özelliğe hangi değer. -->
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="14,10"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="FontSize" Value="14"/>
+    </Style>
+    <!-- Ana işlem (Ekle) tek belirgin renk: mor zemin, beyaz yazı -->
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#6f0d0d"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="TextBlock.baslik">
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#172033"/>
+    </Style>
+    <Style Selector="TextBlock.etiket">
+      <Setter Property="Foreground" Value="#475569"/>
+    </Style>
+  </Window.Styles>
+
+  <ScrollViewer>
+    <StackPanel Margin="28" Spacing="16">
+
+      <TextBlock Text="Hayal Odam" FontSize="50" FontWeight="Bold" Foreground="#172033"/>
+      <TextBlock Text="Hayalindeki odadaki eşyaları ekle, ara, güncelle ve sil."
+                 FontSize="16" Foreground="#69474e" TextWrapping="Wrap"/>
+
+      <Grid ColumnDefinitions="340,*">
+
+        <!-- SOL KART: eşya formu -->
+        <Border Grid.Column="0" Background="White" Padding="20" CornerRadius="16"
+                VerticalAlignment="Top" Margin="0,0,16,0">
+          <StackPanel x:Name="Editor" Spacing="8">
+            <TextBlock Text="Eşya bilgileri" Classes="baslik"/>
+
+            <TextBlock Text="Ad *" Classes="etiket"/>
+            <TextBox x:Name="TxtAd"/>
+
+            <TextBlock Text="Kategori *" Classes="etiket"/>
+            <ComboBox x:Name="CmbKategori" HorizontalAlignment="Stretch"
+                      SelectionChanged="CmbKategori_SelectionChanged"/>
+
+            <TextBlock x:Name="LblOzel" Text="Özel alan *" Classes="etiket"/>
+            <TextBox x:Name="TxtOzel"/>
+
+            <TextBlock Text="Fiyat (₺) *" Classes="etiket"/>
+            <TextBox x:Name="TxtFiyat"/>
+
+            <TextBlock Text="Adet *" Classes="etiket"/>
+            <TextBox x:Name="TxtAdet" Text="1"/>
+
+            <CheckBox x:Name="ChkAlindi" Content="Satın alındı"/>
+
+            <TextBlock Text="Açıklama" Classes="etiket"/>
+            <TextBox x:Name="TxtAciklama" AcceptsReturn="True" Height="70" TextWrapping="Wrap"/>
+
+            <WrapPanel Margin="0,8,0,0">
+              <Button x:Name="BtnEkle" Classes="primary" Content="Ekle" Click="BtnEkle_Click" Margin="0,0,8,8"/>
+              <Button x:Name="BtnGuncelle" Content="Güncelle" Click="BtnGuncelle_Click" IsEnabled="False" Margin="0,0,8,8"/>
+              <Button x:Name="BtnSil" Content="Sil" Click="BtnSil_Click" IsEnabled="False" Margin="0,0,8,8"/>
+              <Button x:Name="BtnFormTemizle" Content="Formu temizle" Click="BtnFormTemizle_Click" Margin="0,0,0,8"/>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- SAĞ: arama/filtre kartı, liste kartı, ayrıntı kartı, mesaj -->
+        <StackPanel Grid.Column="1" Spacing="16">
+
+          <Border Background="White" Padding="20" CornerRadius="16">
+            <StackPanel Spacing="12">
+              <TextBlock Text="Ara ve filtrele" Classes="baslik"/>
+              <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                <TextBox x:Name="TxtArama" Grid.Column="0" Watermark="Eşya adı yaz..." Margin="0,0,8,0"/>
+                <ComboBox x:Name="CmbFiltre" Grid.Column="1" Width="150" Margin="0,0,8,0"
+                          SelectionChanged="CmbFiltre_SelectionChanged"/>
+                <Button x:Name="BtnAra" Grid.Column="2" Content="Ara" Click="BtnAra_Click" Margin="0,0,8,0"/>
+                <Button x:Name="BtnFiltreTemizle" Grid.Column="3" Content="Filtreyi temizle"
+                        Click="BtnFiltreTemizle_Click"/>
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border Background="White" Padding="20" CornerRadius="16">
+            <StackPanel Spacing="12">
+              <TextBlock Text="Eşya listesi" Classes="baslik"/>
+              <ListBox x:Name="LstEsyalar" Height="240" FontSize="18"
+                       SelectionChanged="LstEsyalar_SelectionChanged"/>
+            </StackPanel>
+          </Border>
+
+          <Border Background="White" Padding="20" CornerRadius="16">
+            <StackPanel Spacing="12">
+              <TextBlock Text="Seçili eşyanın ayrıntısı" Classes="baslik"/>
+              <TextBlock x:Name="LblDetay" Text="Bir eşya seç."
+                         FontSize="16" Foreground="#065e2bd4" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+
+          <TextBlock x:Name="LblMesaj" FontSize="16" TextWrapping="Wrap"/>
+          <TextBlock x:Name="LblYol" TextWrapping="Wrap" FontSize="12" Foreground="#64748B"/>
+        </StackPanel>
+
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</Window>
